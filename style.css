@@ -1,19 +1,70 @@
 :root {
+  color-scheme: light;
   --ink: #161a1d;
   --muted: #64707d;
+  --text-strong: #394650;
   --line: #d9e0e6;
   --paper: #f7f8f5;
   --panel: #ffffff;
+  --head-bg: #f0f4f7;
+  --head-bg-hover: #e3eaf0;
+  --row-hover: #fff8e6;
   --blue: #145da0;
+  /* Solid button fills stay this navy in both themes — white button text
+     only clears 3.4:1 (below the 4.5:1 AA text floor) against the
+     brighter dark-mode --blue, so buttons don't follow that swap. */
+  --blue-fill: #145da0;
   --green: #23745a;
   --red: #b8403f;
   --amber: #d79b25;
   --steel: #eef3f7;
   /* Categorical trio, validated for CVD-safety across every pairing (see
-     dataviz skill palette.md — first three slots of the reference order). */
+     dataviz skill palette.md — first three slots of the reference order).
+     Re-validated against the dark surface below with the same three hex
+     values (scripts/validate_palette.js --mode dark --surface #191919):
+     all checks pass unchanged, so the series colors don't need a dark
+     variant — only the chart chrome (grid/axis/text) does, via style.css. */
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
+}
+
+/* Dark values follow the OS preference by default; an explicit toggle
+   (data-theme on <html>) always wins over that, in either direction. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --ink: #efefef;
+    --muted: #9c9c9c;
+    --text-strong: #d4d4d4;
+    --line: #303030;
+    --paper: #0b0b0b;
+    --panel: #191919;
+    --head-bg: #20262c;
+    --head-bg-hover: #262e36;
+    --row-hover: #2a2510;
+    --blue: #338ced;
+    --green: #3ecf93;
+    --red: #ef6f6d;
+    --steel: #1a2430;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #efefef;
+  --muted: #9c9c9c;
+  --text-strong: #d4d4d4;
+  --line: #303030;
+  --paper: #0b0b0b;
+  --panel: #191919;
+  --head-bg: #20262c;
+  --head-bg-hover: #262e36;
+  --row-hover: #2a2510;
+  --blue: #338ced;
+  --green: #3ecf93;
+  --red: #ef6f6d;
+  --steel: #1a2430;
 }
 
 * {
@@ -79,6 +130,73 @@ main {
   background: rgba(0, 0, 0, 0.2);
 }
 
+.topbar-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.theme-toggle {
+  width: auto;
+  min-height: 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.whats-new[hidden] {
+  display: none;
+}
+
+.whats-new {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  background: var(--steel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 8px;
+}
+
+.whats-new p {
+  margin: 0;
+  color: var(--text-strong);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.whats-new strong {
+  color: var(--ink);
+}
+
+.whats-new-dismiss {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 0;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.whats-new-dismiss:hover {
+  background: var(--head-bg);
+  color: var(--ink);
+}
+
 .control-band {
   display: grid;
   gap: 14px;
@@ -105,7 +223,7 @@ button {
   min-height: 42px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: white;
+  background: var(--panel);
   color: var(--ink);
   font: inherit;
   padding: 0 12px;
@@ -116,8 +234,8 @@ button {
   cursor: pointer;
   font-weight: 800;
   color: white;
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--blue-fill);
+  border-color: var(--blue-fill);
 }
 
 .panel,
@@ -188,7 +306,7 @@ td {
 .compare-col {
   position: sticky;
   left: 0;
-  background: white;
+  background: var(--panel);
   text-align: center;
   width: 44px;
 }
@@ -209,12 +327,12 @@ td:nth-child(2) {
   text-align: left;
   position: sticky;
   left: 44px;
-  background: white;
+  background: var(--panel);
 }
 
 thead th {
-  color: #42505d;
-  background: #f0f4f7;
+  color: var(--text-strong);
+  background: var(--head-bg);
   font-size: 12px;
   text-transform: uppercase;
 }
@@ -225,19 +343,19 @@ thead th.sortable {
 }
 
 thead th.sortable:hover {
-  background: #e3eaf0;
+  background: var(--head-bg-hover);
   color: var(--ink);
 }
 
 thead th.sortable:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: -2px;
-  background: #e3eaf0;
+  background: var(--head-bg-hover);
   color: var(--ink);
 }
 
 tbody tr:hover td {
-  background: #fff8e6;
+  background: var(--row-hover);
 }
 
 .pending {
@@ -251,7 +369,7 @@ tbody tr:hover td {
 
 .source-band p {
   margin: 10px 0 14px;
-  color: #394650;
+  color: var(--text-strong);
   line-height: 1.55;
 }
 
@@ -278,7 +396,7 @@ tbody tr:hover td {
 
 .chart-subtitle {
   margin: 2px 0 0;
-  color: #394650;
+  color: var(--text-strong);
   font-size: 13px;
   font-weight: 700;
 }
@@ -414,6 +532,20 @@ tbody tr:hover td {
     flex-direction: column;
   }
 
+  .topbar-side {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .status-pill {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .whats-new {
+    flex-direction: column;
+  }
+
   .control-band {
     grid-template-columns: 1fr;
   }
@@ -428,9 +560,34 @@ tbody tr:hover td {
   button {
     width: 100%;
   }
+
+  .theme-toggle,
+  .whats-new-dismiss {
+    width: auto;
+  }
 } /* FIX: Cleaned up trailing brackets from file wrapper error */
 
 @media print {
+  /* A printed/PDF page should always read on paper-white, regardless of
+     which theme was active on screen — override every surface/ink token
+     back to its light value rather than let a dark page print dark.
+     !important is needed here: :root[data-theme="dark"] has higher
+     specificity than a plain :root selector regardless of which media
+     block either rule sits in, so without it the dark theme would still
+     win even while printing. */
+  :root {
+    color-scheme: light !important;
+    --ink: #161a1d !important;
+    --muted: #64707d !important;
+    --text-strong: #394650 !important;
+    --line: #d9e0e6 !important;
+    --paper: #f7f8f5 !important;
+    --panel: #ffffff !important;
+    --head-bg: #f0f4f7 !important;
+    --head-bg-hover: #e3eaf0 !important;
+    --row-hover: #fff8e6 !important;
+  }
+
   body * {
     visibility: hidden;
   }

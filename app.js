@@ -646,6 +646,55 @@ const tableTitle     = document.querySelector("#tableTitle");
 const searchBox      = document.querySelector("#searchBox");
 const downloadCsvBtn = document.querySelector("#downloadCsvBtn");
 const printTableBtn  = document.querySelector("#printTableBtn");
+const themeToggle     = document.querySelector("#themeToggle");
+const whatsNewBanner  = document.querySelector("#whatsNewBanner");
+const whatsNewDismiss = document.querySelector("#whatsNewDismiss");
+
+// ── Theme toggle ─────────────────────────────────────────────────────────
+// No stored preference means "follow the OS setting" (handled purely in
+// CSS via prefers-color-scheme); a click always sets an explicit choice
+// that overrides the OS setting from then on, in either direction.
+const THEME_KEY = "carsaletrack-theme";
+
+function applyTheme(theme) {
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = theme === "dark" || (theme !== "light" && prefersDark);
+  themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+themeToggle.addEventListener("click", () => {
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const currentlyDark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : prefersDark;
+  const next = currentlyDark ? "light" : "dark";
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
+applyTheme(localStorage.getItem(THEME_KEY));
+
+// ── "What changed" callout ──────────────────────────────────────────────
+// Identifies the banner's current content so a future edit to the text
+// (a new notable change) automatically reappears for everyone, even
+// visitors who dismissed an earlier version.
+const WHATS_NEW_ID = "2026-11-diwali-calendar-shift";
+const WHATS_NEW_KEY = "carsaletrack-whats-new-dismissed";
+
+if (localStorage.getItem(WHATS_NEW_KEY) !== WHATS_NEW_ID) {
+  whatsNewBanner.hidden = false;
+}
+
+whatsNewDismiss.addEventListener("click", () => {
+  localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_ID);
+  whatsNewBanner.hidden = true;
+});
 
 function formatUnits(value) {
   return value == null ? "Pending" : value.toLocaleString("en-IN");

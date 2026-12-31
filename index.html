@@ -14,10 +14,18 @@
         <p class="eyebrow">4 Wheelers — All • Commercial Vehicles • 2-Wheelers</p>
         <h1>India Vehicle Sales Tracker 2026</h1>
       </div>
-      <div class="status-pill">Updated through November 2026 (latest available data)</div>
+      <div class="topbar-side">
+        <div class="status-pill">Updated through November 2026 (latest available data)</div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </div>
     </header>
 
     <main>
+      <div id="whatsNewBanner" class="whats-new" role="status" hidden>
+        <p><strong>What changed:</strong> Diwali fell in November this year instead of October, so two-wheeler retail figures swing accordingly — October reads unusually low, November unusually high. That's a calendar effect, not a sudden shift in demand.</p>
+        <button id="whatsNewDismiss" class="whats-new-dismiss" type="button">Dismiss</button>
+      </div>
+
       <section class="control-band" aria-label="Filters">
         <label>
           <span>Vehicle type</span>
